@@ -1,4 +1,4 @@
-import type { TableCard, Zone } from './table';
+export type Zone = 'player' | 'dealer' | 'pile' | 'deck';
 
 export const suits = [
 	{ key: 'spades', symbol: '♠', red: false },
@@ -16,7 +16,10 @@ export function suitDetails(suit: Suit) {
 	return suits.find((item) => item.key === suit) ?? suits[0];
 }
 
-export interface PlayingCard extends TableCard {
+export interface PlayingCard {
+	id: string;
+	zone: Zone;
+	faceDown: boolean;
 	rank: Rank;
 	suit: Suit;
 	/** Shoe a card came from, so multiple decks keep unique ids. */

@@ -15,6 +15,8 @@ Use `npm run build` for a production build. Open with `?lang=tr` for Turkish.
 
 [Main component](src/components/lab/blackjack/Blackjack.svelte)
 
-## Credits
+[Card layout and motion](src/components/lab/blackjack/HandSpread.svelte) · [Rules and scoring](src/components/lab/blackjack/blackjack.ts)
 
-The dealing and card motion are a Svelte adaptation of [beUI Card Dealer](https://beui.dev/components/blocks/card-dealer) by Saurabh Chauhan, copyright 2026. See the [MIT notice](src/components/lab/blackjack/BEUI-LICENSE.txt). Game rules and scoring are in [blackjack.ts](src/components/lab/blackjack/blackjack.ts).
+## License
+
+Original code © 2026 Barbaros Hasan Gül · [MIT](LICENSE).

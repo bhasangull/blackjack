@@ -1,10 +1,14 @@
 <script lang="ts">
-	import { createShoe, handTotal, isBlackjack, moveCards, type PlayingCard } from './blackjack';
-	import CardDealer from './CardDealer.svelte';
+	import {
+		createShoe,
+		handTotal,
+		isBlackjack,
+		moveCards,
+		type PlayingCard,
+		type Zone,
+	} from './blackjack';
+	import HandSpread from './HandSpread.svelte';
 	import type { BlackjackLabels } from './labels';
-	import PlayingBack from './PlayingBack.svelte';
-	import PlayingFace from './PlayingFace.svelte';
-	import type { Zone } from './table';
 
 	let { labels }: { labels: BlackjackLabels } = $props();
 
@@ -129,14 +133,7 @@
 
 <section class="tableau" aria-label={labels.table}>
 	<div class="field">
-		<CardDealer {cards} label={labels.table} decorative centerDeck={phase === 'idle'}>
-			{#snippet face(card)}
-				<PlayingFace {card} />
-			{/snippet}
-			{#snippet back()}
-				<PlayingBack />
-			{/snippet}
-		</CardDealer>
+		<HandSpread {cards} waiting={phase === 'idle'} />
 		{#if dealerHand.length > 0}
 			<span class="total dealer" aria-hidden="true">{dealerVisible}</span>
 		{/if}
@@ -235,7 +232,7 @@
 		position: relative;
 		--card-height: clamp(80px, 20cqw, 120px);
 		height: clamp(calc(2 * var(--card-height) + 160px), 54svh, 450px);
-		container-type: inline-size;
+		container-type: size;
 	}
 	.total {
 		position: absolute;
